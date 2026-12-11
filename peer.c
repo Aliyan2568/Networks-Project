@@ -28,7 +28,7 @@
 #include "common.h"
 #include "md5.h"
 
-#define SEG_SIZE 131072             /* segment = unit of work handed to a worker thread */
+#define SEG_SIZE 131072            
 #define MAX_PEERS 32
 
 static char g_id[64] = "peer";
