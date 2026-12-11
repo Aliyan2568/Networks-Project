@@ -1,9 +1,5 @@
 #!/bin/bash
-# run_final_demo.sh - timed 13-peer starter script matching Project Final Demo Guidelines:
-#   t = 0s  : start tracker + Peer1 (small file) + Peer2 (large file), createtracker
-#   t = 30s : start Peer3..Peer8 (list + get both files)
-#   t = 90s : start Peer9..Peer13 (list + get both files), then terminate Peer1 & Peer2
-# Optional env: FAST=1 scales waits (30s->3s, 90s->9s) and skips throttling for quick testing.
+
 set -e
 cd "$(dirname "$0")"; make -s
 T1=30; T2=60; THROTTLE=400
