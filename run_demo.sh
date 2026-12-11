@@ -1,7 +1,5 @@
 #!/bin/bash
-# run_demo.sh - local 3-peer demo (all processes on one machine, loopback). Usage: ./run_demo.sh
-# Tests: tracker + seeds peer1/peer2, createtracker, multi-peer download, dead-peer fallback,
-# partial download resume from cache/, raw protocol commands, and MD5 verification.
+
 set -e
 cd "$(dirname "$0")"; make -s
 rm -rf demo; mkdir -p demo/tracker
