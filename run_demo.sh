@@ -24,12 +24,12 @@ sleep 1
 (cd demo/peer2 && PEER_ID=Peer2 ./peer get movie1.bin > ../peer2_get.log)        # peer2 becomes 2nd seed
 (cd demo/peer3 && PEER_ID=Peer3 ./peer send "<updatetracker movie1.bin 0 2097152 127.0.0.1 2999>")  # fake dead peer
 
-echo "--- Peer3 session ---"
+echo "-- Peer3 session --"
 cd demo/peer3
 PEER_ID=Peer3 ./peer list
 PEER_ID=Peer3 PEER_THROTTLE_US=300 ./peer get movie1.bin
 PEER_ID=Peer3 PEER_THROTTLE_US=300 ./peer get notes.dat
-echo "--- Raw GET tracker check ---"
+echo "-- Raw GET tracker check --"
 PEER_ID=Peer3 ./peer send "<GET notes.dat.track >"
 echo; echo "MD5 of downloaded vs original:"
 md5sum shared/* ../peer1/shared/movie1.bin ../peer2/shared/notes.dat
