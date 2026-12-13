@@ -1,6 +1,5 @@
 /*
  * peer.c - multithreaded peer for the CS 4390 P2P file sharing project (final version).
- *
  * Threads:  * server thread  : accepts other peers and serves <= 1024-byte file chunks
  *             (one detached thread per connected peer)
  *           * update thread  : resumes incomplete cached downloads on startup & periodically,
@@ -44,7 +43,6 @@ static pthread_mutex_t g_dl_lock = PTHREAD_MUTEX_INITIALIZER;
 static int valid_fname(const char *name) {
     return name && name[0] && !strchr(name, '/') && !strchr(name, '\\') && !strstr(name, "..");
 }
-
 /* normalize "<base>" or "<base>.track" -> "<base>.track" */
 static void normalize_track_name(const char *arg, char *out, size_t max) {
     size_t l;
@@ -53,7 +51,6 @@ static void normalize_track_name(const char *arg, char *out, size_t max) {
     if (!(l > 6 && !strcmp(out + l - 6, ".track")))
         snprintf(out + l, max - l, ".track");
 }
-
 /* strip ".track" suffix -> "<base>" */
 static void base_from_track(const char *tname, char *out, size_t max) {
     size_t l = strlen(tname);
@@ -62,7 +59,6 @@ static void base_from_track(const char *tname, char *out, size_t max) {
     else
         snprintf(out, max, "%s", tname);
 }
-
 /* ---- tracker connection: returns socket or -1, and learns our own IP from the socket ---- */
 static int tracker_connect(void) {
     int s = socket(AF_INET, SOCK_STREAM, 0); struct sockaddr_in a, me; socklen_t l = sizeof me;
@@ -75,7 +71,6 @@ static int tracker_connect(void) {
     if (getsockname(s, (struct sockaddr *)&me, &l) == 0) inet_ntop(AF_INET, &me.sin_addr, g_myip, sizeof g_myip);
     return s;
 }
-
 /* send one message to tracker, read one line of reply into reply */
 static int tracker_oneline(const char *msg, char *reply, int max) {
     int s = tracker_connect();
