@@ -13,7 +13,7 @@
 #include <sys/time.h>
 
 #define MAXLINE 4096
-#define CHUNK_MAX 1024          /* strict upper limit on a peer-to-peer chunk */
+#define CHUNK_MAX 1024       
 
 /* send the whole buffer, handling partial send()s (Beej 6.3) */
 static inline int sendall(int s, const void *buf, size_t len) {
